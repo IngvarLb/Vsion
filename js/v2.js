@@ -247,7 +247,11 @@ function makeBuild(dev, config) {
   if (film && ruhig) { film.removeAttribute('autoplay'); film.pause(); }
   // Durchblick: derselbe Film als Blender-Modell liegt darunter und zeigt sich unter dem Mauszeiger in großen Pixeln
   const technik = $('.hero__technik'), blick = $('.hero__blick');
-  if (film && technik && blick && !ruhig && document.documentElement.dataset.dots) startDurchblick(film.closest('.screen'), film, technik, blick);
+  if (film && technik && blick && !ruhig && document.documentElement.dataset.dots) {
+    // das untere Video kommt als Ganzes (siehe v2.html); schlägt das fehl, lädt es wie ein gewöhnliches Video
+    (window.vsionTechnik ?? Promise.resolve(null)).then((b) => { technik.src = b ? URL.createObjectURL(b) : technik.dataset.src; });
+    startDurchblick(film.closest('.screen'), film, technik, blick);
+  }
   // Musik: Browser lassen ein Video nur stumm von selbst starten. Die Musik kommt deshalb erst auf Knopfdruck dazu.
   const ton = $('[data-ton]');
   if (film && ton) ton.addEventListener('click', () => {

@@ -33,9 +33,13 @@
 
 <!-- Start · Kopfzeile, Film in Dauerschleife, darunter derselbe Film als Blender-Modell (Durchblick unter dem Mauszeiger), Name, Musik-Schalter, Öffner zur Vision -->
 <section class="screen screen--stage hero" id="start">
-  <video class="hero__technik" muted loop playsinline preload="auto" aria-hidden="true">
-    <source src="assets/video/vsion_technik.mp4?v=19" type="video/mp4">
-  </video>
+  <video class="hero__technik" muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/vsion_technik.mp4?v=19"></video>
+  <script>
+    // Das untere Video wird in einem Stück geholt und nicht als zweiter Videostrom geladen: Zwei Videoströme auf derselben
+    // Verbindung bremsen sich gegenseitig aus, der Film darüber blieb beim ersten Laden stehen. js/v2.js setzt es danach ein.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      window.vsionTechnik = fetch(document.currentScript.previousElementSibling.dataset.src).then((r) => (r.ok ? r.blob() : null)).catch(() => null);
+  </script>
   <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/video/vsion_film.jpg?v=21"
          aria-label="Vsion: das Gerät, seine Steckteile, wie es sich zerlegt und zusammensetzt, und zum Schluss klappt es zum V auf">
     <source src="assets/video/vsion_film.mp4?v=21" type="video/mp4">
@@ -115,6 +119,6 @@
   </details>
 </template>
 
-<script type="module" src="js/v2.js"></script>
+<script type="module" src="js/v2.js?v=21"></script>
 </body>
 </html>
