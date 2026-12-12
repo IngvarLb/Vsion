@@ -1,0 +1,79 @@
+/* vieV Designsystem – Tokens
+   Eine Regel: jede Größe ist eine Zahl der Fibonacci-Reihe 1 2 3 5 8 13 21 34 55 89 144 233 …
+   Verhältnisse zweier Nachbarn nähern sich φ = 1,618 (goldener Schnitt). */
+
+@font-face {
+  font-family: "Zalando Sans";
+  src: local("Zalando Sans"), url("../assets/fonts/ZalandoSans-Variable.ttf") format("truetype");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zalando Sans";
+  src: url("../assets/fonts/ZalandoSans-Italic-Variable.ttf") format("truetype");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Abstand und Größe: die Reihe in Pixeln */
+  --s-1: 1px;  --s-2: 2px;  --s-3: 3px;  --s-5: 5px;  --s-8: 8px;  --s-13: 13px;
+  --s-21: 21px; --s-34: 34px; --s-55: 55px; --s-89: 89px; --s-144: 144px; --s-233: 233px;
+
+  /* Schrift: Größen aus der Reihe, Zeilenhöhe = nächste Zahl (Verhältnis ≈ φ) */
+  --t-13: 13px; --t-21: 21px; --t-34: 34px; --t-55: 55px; --t-89: 89px; --t-144: 144px;
+  --lh-text: 1.618;      /* φ      */
+  --lh-head: 1.272;      /* √φ     */
+  --lh-display: 1;       /* φ⁰     */
+  --w-text: 340;         /* Strichstärken 34 · 55 · 89 der Gewichtsachse */
+  --w-strong: 550;
+  --w-display: 890;
+  --track-display: -0.034em;
+  --track-head: -0.021em;
+  --track-label: 0.089em;
+
+  /* Farbe: keine. Die Seite ist neutral, nur das Produkt trägt Farbe.
+     Nie reines Schwarz, nie reines Weiß. Graustufen = Helligkeit in Fibonacci-Prozent */
+  --n-5:  hsl(0 0% 5%);
+  --n-8:  hsl(0 0% 8%);
+  --n-13: hsl(0 0% 13%);             /* Anthrazit: Schrift und dunkle Flächen */
+  --n-21: hsl(0 0% 21%);
+  --n-34: hsl(0 0% 34%);
+  --n-55: hsl(0 0% 55%);
+  --n-66: hsl(0 0% 66%);             /* 100 − 34 */
+  --n-79: hsl(0 0% 79%);             /* 100 − 21 */
+  --n-87: hsl(0 0% 87%);             /* 100 − 13 */
+  --n-92: hsl(0 0% 92%);             /* 100 − 8  */
+  --n-95: hsl(0 0% 95%);             /* 100 − 5  Papier */
+  --n-97: hsl(0 0% 97%);             /* 100 − 3  */
+  --paper: var(--n-95);
+  --surface: var(--n-97);
+  --ink: var(--n-13);
+  --line: var(--n-87);
+  --muted: var(--n-34);
+
+  /* Radius: klein r und groß R liegen drei Schritte auseinander – wie 2 mm und 8 mm am Gerät */
+  --r-chip: 3px;  --R-chip: 13px;
+  --r-btn: 5px;   --R-btn: 21px;
+  --r-card: 13px; --R-card: 55px;
+  --r-stage: 21px; --R-stage: 89px;
+
+  /* Raster: 8 Spalten, geteilt 5 + 3 */
+  --cols: 8;
+  --gutter: var(--s-21);
+  --margin: var(--s-55);
+  --max: 1597px;
+
+  /* Bewegung: Dauer aus der Reihe */
+  --d-fast: 233ms; --d-base: 377ms; --d-slow: 610ms;
+  --ease: cubic-bezier(0.618, 0, 0.382, 1);
+}
+
+@media (max-width: 987px) {
+  :root { --margin: var(--s-21); --t-144: 89px; --t-89: 55px; --t-55: 34px; --t-34: 21px;
+          --R-card: 34px; --R-stage: 55px; }
+}

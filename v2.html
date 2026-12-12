@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vsion — V2</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1 0h4a3 3 0 0 1 3 3v4a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z' fill='%23212121'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+
+<!-- V2 · Seite für neue Gedanken. Regel wie in V1: je Bildschirm höchstens fünf Elemente. -->
+
+<header class="top">
+  <a class="wordmark" href="#start" aria-label="Vsion, zum Anfang"><span data-wordmark="vsion"></span></a>
+  <nav class="tabs" aria-label="Versionen"><a href="index.html">V1</a><a href="v2.html" aria-current="page">V2</a></nav>
+  <button class="top__menu" data-sheet="s-menu">Menü</button>
+  <!-- Musik des Films: das Zeichen zeigt den Zustand. Aus = durchgestrichener Lautsprecher (so startet die Seite), an = Lautsprecher mit Schallwellen. -->
+  <button class="top__ton" data-ton aria-pressed="false" aria-label="Musik einschalten" title="Musik einschalten">
+    <svg viewBox="0 0 21 21" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 8h3.5l4.5-4v13l-4.5-4H3z" fill="currentColor"/>
+      <g class="ton-an"><path d="M14 7.6a4.2 4.2 0 0 1 0 5.8"/><path d="M16.4 5a8 8 0 0 1 0 11"/></g>
+      <path class="ton-aus" d="M3 3l15 15"/>
+    </svg>
+  </button>
+</header>
+
+<main>
+
+<!-- Start · Kopfzeile, Film in Dauerschleife, darunter derselbe Film als Blender-Modell (Durchblick unter dem Mauszeiger), Name, Musik-Schalter, Öffner zur Vision -->
+<section class="screen screen--stage hero" id="start">
+  <video class="hero__technik" muted loop playsinline preload="auto" aria-hidden="true">
+    <source src="assets/video/vsion_technik.mp4?v=19" type="video/mp4">
+  </video>
+  <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/video/vsion_film.jpg?v=19"
+         aria-label="Vsion: das Gerät, seine Steckteile, wie es sich zerlegt und zusammensetzt, und zum Schluss klappt es zum V auf">
+    <source src="assets/video/vsion_film.mp4?v=19" type="video/mp4">
+  </video>
+  <canvas class="hero__blick" aria-hidden="true"></canvas>
+  <div class="over over--bl title">
+    <h1 class="display" aria-label="Vsion"><span data-wordmark="ruhig"></span></h1>
+    <p class="lead">Zeigen statt tippen.</p>
+  </div>
+  <button class="more over over--br" data-sheet="s-vision">Die Vision</button>
+</section>
+
+<!-- Auswahl · Kopfzeile, Modell, Titel, Ausführungen des gewählten Teils, Aufbau -->
+<section class="screen screen--stage" id="baukasten">
+  <canvas id="v-builder" aria-label="Dein Vsion als 3D-Modell: ein Teil anklicken, um es zu tauschen"></canvas>
+  <div class="over over--tl title">
+    <h2>Bau dein Vsion.</h2>
+    <p class="lead">Teil anklicken, Ersatz wählen.</p>
+  </div>
+  <p class="summary summary--over over over--tr" data-summary></p>
+  <div class="picker over">
+    <span class="label" data-slot-label aria-live="polite"></span>
+    <div class="picker__row" data-options></div>
+  </div>
+</section>
+
+<!-- Reparatur · Kopfzeile, Unterseite, Titel, ein Satz -->
+<section class="screen screen--stage" id="reparatur">
+  <canvas id="v-repair" aria-label="Vsion von unten: Bodendeckel und Schrauben"></canvas>
+  <div class="over over--tl title">
+    <h2>Zum Aufschrauben gebaut.</h2>
+    <p class="lead">Vier Schrauben je Hälfte. Die Fuge zeigt, wo der Boden abgeht.</p>
+  </div>
+</section>
+
+<!-- Steckteile · Kopfzeile, Titel, Karten; waagrecht rollbar -->
+<section class="screen" id="steckteile">
+  <div class="ideas">
+    <h2>Steckteile</h2>
+    <div class="ideas__row" data-parts tabindex="0" aria-label="Ideen für Steckteile, waagrecht rollbar"></div>
+  </div>
+</section>
+
+<!-- Gedanken · Kopfzeile, Titel, Karten; waagrecht rollbar -->
+<section class="screen" id="gedanken">
+  <div class="ideas">
+    <h2>Gedanken</h2>
+    <div class="ideas__row" data-thoughts tabindex="0" aria-label="Gedanken zu V2, waagrecht rollbar"></div>
+  </div>
+</section>
+
+</main>
+
+<dialog class="sheet" id="sheet" aria-label="Details"></dialog>
+
+<template id="s-menu">
+  <nav class="menu">
+    <a href="#start">Start</a><a href="#baukasten">Auswahl</a><a href="#reparatur">Reparatur</a><a href="#steckteile">Steckteile</a><a href="#gedanken">Gedanken</a><a href="index.html">Zu V1</a>
+  </nav>
+</template>
+
+<template id="s-vision">
+  <p class="label">Vision</p>
+  <h3>Zeigen statt tippen.</h3>
+  <p>Vsion ist eine Schnittstelle zur KI, die man in der Hand hält. Statt zu beschreiben, was man meint, zeigt man darauf: Die Kamera sieht, was vor dem Gerät liegt, der Laserpunkt markiert die Stelle. Mensch und KI sehen denselben Punkt und sprechen über dasselbe.</p>
+  <details class="fold" open><summary>Im Raum</summary>
+    <p class="small">Du zeigst auf eine Tasse und fragst: „Was kostet die?“ Die KI weiß, welche Tasse gemeint ist, ohne dass du sie beschreibst.</p>
+  </details>
+  <details class="fold"><summary>Am Bildschirm</summary>
+    <p class="small">Du zeigst auf ein Element in der App, an der du arbeitest, und sagst: „Mach das blau.“ Die KI erkennt, worauf sich der Satz bezieht.</p>
+  </details>
+  <details class="fold"><summary>Ohne Tastatur und Maus</summary>
+    <p class="small">Zeigen und Sprechen ersetzen Tippen und Klicken. Knöpfe, Drehrad und Regler geben der Hand etwas zu greifen: eine haptische Schnittstelle zur KI.</p>
+  </details>
+  <details class="fold"><summary>Modular</summary>
+    <p class="small">Der Kern mit Drehrad, Kamera und Laser ist der Anfang. Zusatzmodule docken magnetisch an und bringen je eine Hauptfunktion mit, etwa eine zweite Kamera für Tiefe und 3D-Scans. Auch die Bedienflächen lassen sich tauschen.</p>
+  </details>
+</template>
+
+<script type="module" src="js/v2.js"></script>
+</body>
+</html>

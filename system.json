@@ -1,0 +1,216 @@
+{
+ "name": "vieV",
+ "fib": [
+  1,
+  2,
+  3,
+  5,
+  8,
+  13,
+  21,
+  34,
+  55,
+  89
+ ],
+ "phi": 1.618033988749895,
+ "mm": {
+  "L": 80.0,
+  "W": 50.0,
+  "H": 10.0,
+  "WH": 25.0,
+  "T": 0.2,
+  "R_EDGE": 1.0,
+  "R_CORNER": 2.0,
+  "R_DIAL": 10.0,
+  "DIAL_H": 3.0,
+  "DIAL_CUT": 8.0,
+  "DIAL_RIBS": 55,
+  "DIAL_BAND": 2.0,
+  "DIAL_C": [
+   15.0,
+   70.0
+  ],
+  "HINGE_R": 3.0,
+  "PIVOT_Y": 0.0,
+  "HINGE_SPLIT": [
+   2.0,
+   5.0,
+   3.0
+  ],
+  "PIN_R": 1.0,
+  "BTN_N": 3,
+  "BTN_FRAC": 0.6666666666666666,
+  "BTN_Y": [
+   8.0,
+   21.0,
+   34.0
+  ],
+  "BTN_PROUD": 1.0,
+  "BTN_W": 16.666666666666664,
+  "BTN_D": 10.416666666666666,
+  "BTN_T": 2.083333333333333,
+  "BTN_R": 0.41666666666666663,
+  "BTN_RBIG": 2.083333333333333,
+  "BTN_EDGE": 0.20833333333333331,
+  "K": 0.20833333333333331,
+  "SLOT_L": 34.0,
+  "SLOT_H": 2.0,
+  "SLOT_D": 2.0,
+  "SLOT_Y0": 8.0,
+  "KNOB_L": 8.0,
+  "KNOB_H": 5.0,
+  "KNOB_T": 2.0,
+  "KNOB_Y": 21.0,
+  "KNOB_GROOVES": 3,
+  "CAM_X": 3.0,
+  "CAM_RING": 3.0,
+  "LASER_X": 8.0,
+  "LASER_RING": 2.0,
+  "LASER_D": 1.0,
+  "CAM_LENS": 2.0,
+  "MIC_D": 1.0,
+  "MAG_D": 5.0,
+  "MAG_T": 1.0,
+  "MAG_Y": 55.0,
+  "SPLIT": 0.6666666666666666,
+  "SPLIT_Y": 53.33333333333333,
+  "USB_W": 8.94,
+  "USB_H": 3.26,
+  "XL": -12.5,
+  "XR": 12.5
+ },
+ "flaeche_mm2": {
+  "Koerper": 6307.0,
+  "Kopf": 3167.8,
+  "Knopf": 616.2,
+  "Akzent": 410.2,
+  "Metall": 90.0,
+  "Port": 18.6,
+  "Dunkel": 6.9
+ },
+ "anteile": {
+  "Koerper": 59.41,
+  "Kopf": 29.84,
+  "Knopf": 5.8,
+  "Akzent": 3.86,
+  "Metall": 0.85,
+  "Port": 0.17,
+  "Dunkel": 0.06
+ },
+ "teile": [
+  {
+   "name": "Drehrad",
+   "x": 20.0,
+   "y": 19.992,
+   "z": 3.0
+  },
+  {
+   "name": "Gehaeuse_Links",
+   "x": 24.9,
+   "y": 80.0,
+   "z": 10.0
+  },
+  {
+   "name": "Gehaeuse_Rechts",
+   "x": 24.9,
+   "y": 80.0,
+   "z": 10.0
+  },
+  {
+   "name": "Kamera_Linse",
+   "x": 2.02,
+   "y": 0.65,
+   "z": 2.02
+  },
+  {
+   "name": "Kamera_Ring",
+   "x": 3.0,
+   "y": 1.6,
+   "z": 3.0
+  },
+  {
+   "name": "Knopf_1",
+   "x": 16.667,
+   "y": 10.417,
+   "z": 2.083
+  },
+  {
+   "name": "Knopf_2",
+   "x": 16.667,
+   "y": 10.417,
+   "z": 2.083
+  },
+  {
+   "name": "Knopf_3",
+   "x": 16.667,
+   "y": 10.417,
+   "z": 2.083
+  },
+  {
+   "name": "Laser_Linse",
+   "x": 1.02,
+   "y": 0.65,
+   "z": 1.02
+  },
+  {
+   "name": "Laser_Ring",
+   "x": 2.0,
+   "y": 1.6,
+   "z": 2.0
+  },
+  {
+   "name": "Magnet_Links",
+   "x": 1.0,
+   "y": 5.0,
+   "z": 5.0
+  },
+  {
+   "name": "Magnet_Rechts",
+   "x": 1.0,
+   "y": 5.0,
+   "z": 5.0
+  },
+  {
+   "name": "Scharnier_Mitte",
+   "x": 6.0,
+   "y": 6.0,
+   "z": 4.8
+  },
+  {
+   "name": "Scharnier_Oben",
+   "x": 6.0,
+   "y": 6.0,
+   "z": 2.9
+  },
+  {
+   "name": "Scharnier_Stift",
+   "x": 2.0,
+   "y": 2.0,
+   "z": 10.0
+  },
+  {
+   "name": "Scharnier_Unten",
+   "x": 6.0,
+   "y": 6.0,
+   "z": 1.9
+  },
+  {
+   "name": "Schieberegler",
+   "x": 3.8,
+   "y": 8.0,
+   "z": 5.0
+  },
+  {
+   "name": "USB_Buchse",
+   "x": 8.94,
+   "y": 6.7,
+   "z": 3.26
+  },
+  {
+   "name": "USB_Zunge",
+   "x": 6.7,
+   "y": 5.0,
+   "z": 0.7
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Vsion — Schlussbild des Films</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  /* Schlussbild des Produktfilms (1920 × 1080): die Wortmarke baut sich auf. Wird Bild für Bild fotografiert, nicht verlinkt. */
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+  body::after { content: none; }
+  .zeichen { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .wort { display: inline-flex; align-items: baseline; font-size: 233px; line-height: 1; font-weight: var(--w-display); font-stretch: 125%;
+          letter-spacing: var(--track-display); color: var(--ink); white-space: nowrap; }
+  .wort svg { display: block; height: 0.715em; width: auto; margin-right: 0.02em; align-self: baseline; }
+  .v { display: inline-block; } .sion { display: inline-block; }
+</style>
+</head>
+<body>
+<div class="zeichen"><span class="wort"><span class="v" data-v></span><span class="sion">sion</span></span></div>
+<script type="module">
+  import { loadSystem } from './js/system.js';
+  import { markV } from './js/drawings.js';
+  const sys = await loadSystem();
+  const v = document.querySelector('[data-v]'), sion = document.querySelector('.sion');
+  v.innerHTML = markV(sys.mm, '#E34C2C');
+  const weich = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return 1 - Math.pow(1 - t, 3); };
+  // Bild 1 … 37 (30 Bilder je Sekunde): das V wächst von oben nach unten ins Bild, dann schiebt sich „sion“ von links heraus
+  window.bild = (n) => {
+    const a = weich(2, 14, n), b = weich(10, 24, n);
+    v.style.clipPath = `inset(0 0 ${(1 - a) * 100}% 0)`;
+    v.style.transform = `translateY(${(1 - a) * -21}px)`;
+    sion.style.clipPath = `inset(0 ${(1 - b) * 100}% 0 0)`;
+    sion.style.transform = `translateX(${(1 - b) * -34}px)`;
+    sion.style.opacity = b > 0 ? 1 : 0;
+  };
+  window.bild(37);
+  await document.fonts.ready;
+  document.documentElement.dataset.ready = '1';
+</script>
+</body>
+</html>

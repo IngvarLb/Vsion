@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vieV — V1</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M1 0h4a3 3 0 0 1 3 3v4a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z' fill='%23212121'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+
+<!-- Regel der Seite: je Bildschirm höchstens fünf Elemente. Alles Weitere liegt in der zweiten Schicht (data-sheet). -->
+
+<header class="top">
+  <a class="wordmark" href="#start" aria-label="vieV, zum Anfang"><span data-wordmark></span></a>
+  <nav class="tabs" aria-label="Versionen"><a href="index.html" aria-current="page">V1</a><a href="v2.html">V2</a></nav>
+  <button class="top__menu" data-sheet="s-menu">Menü</button>
+</header>
+
+<main>
+
+<!-- Start · Kopfzeile, Modell auf dem Punkteraster, Name -->
+<section class="screen screen--stage" id="start">
+  <canvas id="v-hero" aria-label="vieV als drehbares 3D-Modell"></canvas>
+  <div class="over over--bl title">
+    <h1 class="display" aria-label="vieV"><span data-wordmark></span></h1>
+    <p class="lead">8 × 5 × 1 cm. Ein Gerät aus einer Zahlenreihe.</p>
+  </div>
+</section>
+
+<!-- Konzept · Bento im Fibonacci-Schnitt 5 · 3 · 2 · 1 -->
+<section class="screen screen--ink" id="konzept" style="--mx:12%;--my:88%">
+  <div class="bento">
+    <article class="tile tile--a" data-sheet="s-reihe" tabindex="0" role="button">
+      <span class="label">Konzept</span>
+      <div class="series" data-series aria-hidden="true"></div>
+      <h2>Eine Reihe ordnet alles.</h2>
+    </article>
+    <article class="tile tile--b" data-sheet="s-851" tabindex="0" role="button">
+      <span class="label">Körper in cm</span>
+      <span class="figure">8 : 5 : 1</span>
+    </article>
+    <article class="tile tile--c" data-sheet="s-23" tabindex="0" role="button">
+      <span class="label">Teilung</span>
+      <span class="figure">2/3</span>
+    </article>
+    <article class="tile tile--d" data-sheet="s-form" tabindex="0" role="button">
+      <span class="label">Form</span>
+      <i class="shape" aria-hidden="true"></i>
+    </article>
+  </div>
+</section>
+
+<!-- Maß · Kopfzeile, Titel, Umschalter, Öffner, Zeichnung -->
+<section class="screen split split--rev" id="mass" style="--mx:8%;--my:14%">
+  <div class="split__side">
+    <h2>Jedes Maß hat eine Herkunft.</h2>
+    <div class="chips" data-drawtabs>
+      <button class="chip" data-draw="top" aria-pressed="true">Draufsicht</button>
+      <button class="chip" data-draw="views" aria-pressed="false">Ansichten</button>
+    </div>
+    <button class="more" data-sheet="s-mass">Alle Maße</button>
+  </div>
+  <figure class="split__main split__main--draw" data-drawing-stage></figure>
+</section>
+
+<!-- Produkt · Splitscreen: Modell links, zwei Einstellungen rechts -->
+<section class="screen split" id="produkt" style="--mx:92%;--my:80%">
+  <div class="split__main split__main--stage">
+    <canvas id="v-product" aria-label="vieV, Öffnungswinkel einstellbar"></canvas>
+  </div>
+  <div class="split__side">
+    <div class="ctl">
+      <label class="label" for="angle">Öffnung</label>
+      <output class="readout" data-angle-out>0°</output>
+      <input id="angle" type="range" min="0" max="180" step="1" value="0">
+    </div>
+    <div class="ctl">
+      <span class="label">Ansicht</span>
+      <div class="chips" data-views>
+        <button class="chip" data-view="iso" aria-pressed="true">Schräg</button>
+        <button class="chip" data-view="top" aria-pressed="false">Oben</button>
+        <button class="chip" data-view="front" aria-pressed="false">Front</button>
+        <button class="chip" data-view="back" aria-pressed="false">Rückseite</button>
+        <button class="chip" data-view="side" aria-pressed="false">Seite</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Farbe und Material · Kopfzeile, Nahansicht, Titel, Anteile -->
+<section class="screen screen--stage" id="farbe">
+  <canvas id="v-detail" aria-label="vieV aus der Nähe: Drehrad und Oberfläche"></canvas>
+  <h2 class="over over--tl">Eine Farbe. Der Rest Anthrazit.</h2>
+  <button class="cwinfo over over--br" data-sheet="s-farbe" data-cw-info aria-label="Anteile und Material"></button>
+</section>
+
+<!-- Weitere Ideen · Kopfzeile, Titel, drei Karten im Blick; waagrecht rollbar -->
+<section class="screen" id="ideen">
+  <div class="ideas">
+    <h2>Weitere Ideen</h2>
+    <div class="ideas__row" data-ideas tabindex="0" aria-label="Gemerkte Ideen, waagrecht rollbar"></div>
+  </div>
+</section>
+
+<!-- Designsystem · Bento -->
+<section class="screen" id="system" style="--mx:86%;--my:12%">
+  <div class="bento">
+    <article class="tile tile--a" data-sheet="s-schrift" tabindex="0" role="button">
+      <span class="label">Designsystem</span>
+      <span class="aa" aria-hidden="true">Aa</span>
+      <h2>Dieselbe Reihe, in Pixeln.</h2>
+    </article>
+    <article class="tile tile--b" data-sheet="s-raster" tabindex="0" role="button">
+      <span class="label">Raster 5 + 3</span>
+      <div class="gridshow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i></div>
+    </article>
+    <article class="tile tile--c" data-sheet="s-abstand" tabindex="0" role="button">
+      <span class="label">Abstand</span>
+      <div class="space" data-space="5" aria-hidden="true"></div>
+    </article>
+    <article class="tile tile--d" data-sheet="s-grau" tabindex="0" role="button">
+      <span class="label">Grau</span>
+      <div class="ramp ramp--v" data-ramp aria-hidden="true"></div>
+    </article>
+  </div>
+</section>
+
+<!-- Marke · Bento -->
+<section class="screen screen--ink" id="marke" style="--mx:20%;--my:16%">
+  <div class="bento">
+    <article class="tile tile--a lockup" data-sheet="s-zeichen" tabindex="0" role="button">
+      <span class="label">Marke</span>
+      <div class="lockup__row"><span class="lockup__word" data-wordmark aria-label="vieV"></span></div>
+      <h2>Das Zeichen ist das Gerät.</h2>
+    </article>
+    <article class="tile tile--b tile--paper" data-sheet="s-zeichen" tabindex="0" role="button">
+      <span class="label">36°</span>
+      <div class="fill" data-drawing="mark"></div>
+    </article>
+    <article class="tile tile--c tile--paper" data-sheet="s-anwendung" tabindex="0" role="button">
+      <span class="label">Verpackung</span>
+      <div class="fill" data-mock="box"></div>
+    </article>
+    <article class="tile tile--d icon" data-sheet="s-anwendung" tabindex="0" role="button">
+      <span class="label">Symbol</span>
+      <span class="icon__mark" data-mark></span>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<dialog class="sheet" id="sheet" aria-label="Details"></dialog>
+
+<!-- ─────────────── Zweite Schicht ─────────────── -->
+<template id="s-menu">
+  <nav class="menu">
+    <a href="#start">Start</a><a href="#konzept">Konzept</a><a href="#mass">Maß</a><a href="#produkt">Produkt</a>
+    <a href="#farbe">Farbe</a><a href="#ideen">Weitere Ideen</a><a href="#system">Designsystem</a><a href="#marke">Marke</a>
+  </nav>
+  <details class="fold"><summary>Über diese Seite</summary>
+    <p class="small">Modell aus Blender, Darstellung mit three.js r187, Schrift Zalando Sans (SIL Open Font License). Website, Zeichnungen und Modell lesen dieselben Maße.</p>
+  </details>
+</template>
+
+<template id="s-reihe">
+  <p class="label">Regel 1</p>
+  <h3>Die Reihe</h3>
+  <p>Jedes Maß ist eine Zahl aus 1, 2, 3, 5, 8, 13, 21, 34, 55. Der Körper zählt in Zentimetern, die Details in Millimetern, die Website in Pixeln.</p>
+  <details class="fold"><summary>Vorgehen</summary>
+    <ol class="steps">
+      <li><span>1</span>Regel festlegen: Reihe, Verhältnis, Form</li>
+      <li><span>2</span>Maßsystem für das Gerät herleiten</li>
+      <li><span>3</span>Modell danach bauen, Flächen messen</li>
+      <li><span>5</span>Farbe und Material aus den Flächen ableiten</li>
+      <li><span>8</span>Designsystem der Website aus derselben Reihe</li>
+      <li><span>13</span>Marke aus dem Gerät entwickeln</li>
+    </ol>
+  </details>
+  <details class="fold"><summary>Vorbilder</summary>
+    <h4>Modulor</h4><p class="small">Le Corbusier, 1948. Eine Maßreihe aus goldenem Schnitt und Fibonacci-Zahlen.</p>
+    <h4>Rastersysteme</h4><p class="small">Josef Müller-Brockmann, 1981. Ein Raster entscheidet über Lage und Größe.</p>
+    <h4>CMF</h4><p class="small">Colour, Material, Finish. Farbe, Werkstoff und Oberfläche als ein System mit festen Anteilen.</p>
+  </details>
+</template>
+
+<template id="s-851">
+  <p class="label">Körper</p>
+  <h3>8 × 5 × 1 cm</h3>
+  <p>Länge, Breite und Höhe sind drei Zahlen der Reihe. 8 : 5 liegt beim goldenen Schnitt.</p>
+  <details class="fold"><summary>Ausnahmen</summary>
+    <p class="small">Die USB-C-Buchse ist genormt (8,94 × 3,26 mm). Die Fuge zwischen beweglichen Teilen misst 0,2 mm.</p>
+  </details>
+</template>
+
+<template id="s-23">
+  <p class="label">Regel 2</p>
+  <h3>Das Verhältnis</h3>
+  <p>Wo geteilt wird, teilen Nachbarn der Reihe: 1 : 2, 2 : 3, 5 : 8.</p>
+  <ul class="plain">
+    <li>Knopf: 2/3 der Hälfte breit</li>
+    <li>Drehrad: höchstens 1/3 der Höhe</li>
+    <li>Farbteilung nach 2/3 der Länge – als Idee gemerkt</li>
+  </ul>
+</template>
+
+<template id="s-form">
+  <p class="label">Regel 3</p>
+  <h3>Die Form</h3>
+  <p>Drei kleine Ecken, eine große. Gerät, Knopf und Kachel sind dieselbe Form in drei Größen.</p>
+  <div data-drawing="similar"></div>
+</template>
+
+<template id="s-mass" data-wide>
+  <p class="label">Maßsystem</p>
+  <h3>Alle Maße und ihre Herleitung</h3>
+  <table class="spec" data-derivations></table>
+</template>
+
+<template id="s-farbe">
+  <p class="label">Farbe und Material</p>
+  <h3>Anthrazit, dunkler, Orange</h3>
+  <p>Es gibt eine Variante. Gemessen an der sichtbaren Oberfläche: <b data-part="0"></b> Gehäuse, <b data-part="1"></b> dunkle Bedienteile, <b data-part="2"></b> Farbe.</p>
+  <ul class="plain">
+    <li>Gehäuse, Kopf und Scharnier: mattes, fein gestrahltes Metall in einem Anthrazit</li>
+    <li>Knöpfe: glattes Metall ohne Korn, eine Stufe dunkler</li>
+    <li>Schieberegler: gekörnt wie das Gehäuse, eine Stufe dunkler</li>
+    <li>Drehrad: kräftiges, glattes Plastik in Orange</li>
+  </ul>
+  <details class="fold"><summary>Werte</summary>
+    <p class="small">Gehäuse: Rauheit 0,55, Korn etwa 0,15 mm. Knöpfe: glatt, Rauheit 0,34. Plastik: Rauheit 0,34. Grau ohne Farbstich (#333333, #262626), Helligkeit und Orange (#E34C2C) aus der Vorlage gemessen. Auch das Licht ist entfärbt. Nie reines Schwarz, nie reines Weiß.</p>
+  </details>
+</template>
+
+<template id="s-schrift">
+  <p class="label">Schrift</p>
+  <h3>Zalando Sans</h3>
+  <div class="type" data-type></div>
+  <details class="fold"><summary>Regeln</summary>
+    <p class="small">Größen 13 · 21 · 34 · 55 · 89 · 144 px. Strichstärken 340 · 550 · 890. Zeilenhöhe φ im Text, √φ in Überschriften.</p>
+  </details>
+</template>
+
+<template id="s-raster">
+  <p class="label">Raster</p>
+  <h3>8 Spalten, geteilt 5 + 3</h3>
+  <p>Rand 55, Zwischenraum 21, größte Breite 1597 px. Kacheln folgen dem Schnitt 5 · 3 · 2 · 1 – der Zerlegung des Rechtecks 8 × 5 in Quadrate.</p>
+  <details class="fold"><summary>Regeln der Seite</summary>
+    <ul class="plain">
+      <li>Je Bildschirm höchstens 5 Elemente</li>
+      <li>Einstellungen stehen im geteilten Bildschirm</li>
+      <li>Aussagen stehen in Kacheln</li>
+      <li>Details liegen in der zweiten Schicht</li>
+    </ul>
+  </details>
+</template>
+
+<template id="s-abstand">
+  <p class="label">Abstand und Größe</p>
+  <h3>Die Reihe in Pixeln</h3>
+  <div class="space" data-space></div>
+  <details class="fold"><summary>Radius und Zeit</summary>
+    <p class="small">Radien paarweise, drei Schritte auseinander: 3 · 13, 5 · 21, 13 · 55, 21 · 89. Dauern 233 · 377 · 610 ms. Punkteraster im Abstand 21 px. Im Kopfbereich weichen die Punkte dem Zeiger leicht aus (Radius 144 px).</p>
+  </details>
+</template>
+
+<template id="s-grau">
+  <p class="label">Farbe der Seite</p>
+  <h3>Keine. Nur Grau.</h3>
+  <p>Die Seite bleibt neutral, damit allein das Produkt Farbe trägt. Geschrieben wird in Anthrazit, der Grund ist sehr helles Grau – nie reines Schwarz, nie reines Weiß.</p>
+  <div class="ramp" data-ramp></div>
+  <p class="small">Helligkeit in Prozent der Reihe (5, 8, 13, 21, 34, 55) und ihr Gegenstück zu 100.</p>
+</template>
+
+<template id="s-zeichen">
+  <p class="label">Bildzeichen</p>
+  <h3>Das geöffnete Gerät</h3>
+  <p>Bei 36° zeigt vieV von oben ein V. Die Innenkanten bilden ein goldenes Dreieck: Schenkel zu Öffnung wie φ zu 1.</p>
+  <div data-drawing="mark"></div>
+  <details class="fold"><summary>Wortmarke</summary>
+    <p class="small">„vie“ in Zalando Sans, Strichstärke 890, Breite 125. Das V ist das Bildzeichen selbst, auf Versalhöhe gesetzt. Die Marke hat keine eigene Farbe; Farbe kommt nur vom Produkt.</p>
+  </details>
+</template>
+
+<template id="s-anwendung">
+  <p class="label">Anwendung</p>
+  <h3>Neutral, das Produkt trägt die Farbe</h3>
+  <div class="mock mock--poster">
+    <p class="label">vieV · Maßsystem</p>
+    <div class="mock__big">8<br>5<br>1</div>
+    <div class="mock__draw" data-mock="poster"></div>
+  </div>
+  <p class="label">Plakat · 5 : 8</p>
+  <div class="mock mock--card">
+    <span class="mock__word" data-wordmark aria-label="vieV"></span>
+  </div>
+  <p class="label">Karte · 89 × 55 mm</p>
+</template>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
